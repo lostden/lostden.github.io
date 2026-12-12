@@ -14,6 +14,7 @@ const shady = 'https://getshady.netlify.app/';
 const shadyCaseStudy = shady + 'case-study/';
 const solveForTomorrow = 'https://www.samsung.com/us/solvefortomorrow/';
 const americanRocketryChallenge = 'https://www.rocketrychallenge.org/';
+const rocketryLaunchPost = post('7528279169831583745');
 const ssrn = 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6930599';
 const minutes = 'https://swagit-attachments.granicus.com/uploads/video/agenda_file/383346/April_24__2026_at_9_00_AM_-_Regular_Meeting.pdf#page=8';
 const description = 'Manas Agarwal is a student in Frisco, Texas working on applied math, aerospace projects, research, and Civil Air Patrol service.';
@@ -549,7 +550,7 @@ function home() {
     artwork(rocketryProject, root, 'hero-project-image'),
     '<div><h3 id="featured-hydrazines">' + link(rocketryWriteup.title, rocketryProject.url, root) + '</h3>',
     '<p>2027 American Rocketry Challenge</p>',
-    link('Practice launch video', rocketryProject.url + '#practice-launch-video', root), '</div></aside>',
+    link('Practice launch video on LinkedIn', rocketryLaunchPost, root), '</div></aside>',
     '<p class="hero-honor"><a class="honor-link" href="' + address('honors/#nasa', root) + '">',
     awardTag(root), '<span>NASA Space Apps 2026</span></a></p>',
     '<ul class="hero-awards" aria-label="More honors">' + awardBadges + '</ul><div class="links">',
@@ -712,8 +713,7 @@ const articles = [
     ],
     video: {
       title: 'Practice launch video',
-      embedUrl: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7528279142405001216?compact=1',
-      postUrl: post('7528279169831583745'),
+      postUrl: rocketryLaunchPost,
     },
     galleryTitle: 'CAD views',
     gallery: [
@@ -736,9 +736,8 @@ function articlePage(article, root) {
   const { item, sections, video, galleryTitle, gallery, compareGallery, links } = article;
   const visual = item.image || item.paperTitle ? artwork(item, root, 'article-image') : '';
   const videoMarkup = video ? '<section class="article-video" id="practice-launch-video"><h2>' + escape(video.title)
-    + '</h2><iframe src="' + address(video.embedUrl, root) + '" title="' + escape(video.title)
-    + '" width="504" height="399" loading="lazy" allowfullscreen></iframe><p>'
-    + link('Watch on LinkedIn', video.postUrl, root) + '</p></section>' : '';
+    + '</h2><p>' + link('Watch on LinkedIn', video.postUrl, root)
+    + ' (sign-in may be required)</p></section>' : '';
   const galleryMarkup = gallery ? '<section><h2>' + escape(galleryTitle) + '</h2><div class="article-gallery'
     + (compareGallery ? ' article-gallery-comparison' : '') + '">' + gallery.map(view =>
     '<figure><a href="' + address('assets/' + view.image, root) + '" aria-label="' + escape('View full-size ' + view.alt)
