@@ -25,6 +25,7 @@ const collaborators = 'Shiven Garisa and Sohan Bhat';
 const hulloProject = {
   id: 'hullo',
   title: 'Hullo',
+  year: 2026,
   image: 'hullo-preview.webp',
   alt: 'Hullo’s homepage with Earth rising over the Moon',
   summary: 'Explore the hardware we left in space with real NASA mission data.',
@@ -38,6 +39,7 @@ const hulloProject = {
 const foreignEngagement = {
   id: 'foreign-engagement',
   title: 'U.S. Foreign Engagement',
+  year: 2025,
   image: await findAsset('foreign-engagement', ['webp', 'jpg', 'png']),
   alt: 'Title page of the U.S. Foreign Engagement working paper by Manas Agarwal',
   paperTitle: 'Measuring Strategic-Economic Return on U.S. Foreign Engagement',
@@ -51,6 +53,7 @@ const foreignEngagement = {
 const rocketryProject = {
   id: 'heritage-hydrazines',
   title: 'American Rocketry Challenge',
+  year: 2026,
   image: 'hydrazines-assembled.png',
   alt: 'Assembled CAD model of the Heritage Hydrazines’ Prototype A rocket',
   summary: 'Model rocketry with Heritage Hydrazines for the 2027 challenge.',
@@ -70,6 +73,7 @@ const projects = [
   {
     id: 'shady',
     title: 'Shady',
+    year: 2026,
     image: 'shady-preview.png',
     alt: 'Shady’s interactive 3D school model with the path of the sun above campus',
     summary: 'An interactive 3D heat model for testing where trees and shade structures could cool a school campus.',
@@ -153,7 +157,7 @@ const writing = [
   {
     ...foreignEngagement,
     title: 'Measuring the Return on U.S. Foreign Engagement',
-    note: foreignEngagement.submission + ' for publication.',
+    note: 'Research began in ' + foreignEngagement.year + '. ' + foreignEngagement.submission + ' for publication.',
     date: 'Jul 2026',
   },
   rocketryWriteup,
@@ -563,12 +567,14 @@ function page(title, active, root, body, extra = '') {
 }
 
 function projectPage(root) {
+  const years = [...new Set(projects.map(project => project.year))].sort((a, b) => b - a);
+  const timeline = years.map(year => '<section class="year-section" aria-labelledby="year-' + year
+    + '"><h2 class="year" id="year-' + year + '">' + year + '</h2>'
+    + grid(projects.filter(project => project.year === year), root, 'project') + '</section>').join('');
   const researchDetails = research.map(role => '<article id="' + escape(role.id) + '"><h3>' + escape(role.title)
     + '</h3><p class="section-note">' + escape(role.note) + '</p><p>' + escape(role.summary)
     + '</p><p class="links">' + role.links.map(([label, href]) => link(label, href, root)).join('') + '</p></article>').join('');
-  const content = pageIntro('Projects')
-    + '<section class="year-section" aria-labelledby="year-2026"><h2 class="year" id="year-2026">2026</h2>'
-    + grid(projects, root, 'project') + '</section>'
+  const content = pageIntro('Projects') + timeline
     + '<section class="research-section" id="research" aria-labelledby="research-title"><h2 id="research-title">Research internships</h2>'
     + '<div class="research-details">' + researchDetails + '</div></section>';
   return page('Projects', 'projects/', root, content, 'project-index');
@@ -699,7 +705,7 @@ function resume(root) {
   const sections = [
     ['Education', ['Heritage High School, Frisco, Texas · Class of 2028', 'Collin College · ' + collinEducation + ' (dual credit)']],
     ['Research internships', research.map(role => role.title + ' · ' + role.note + '. ' + role.summary)],
-    ['Projects', ['Hullo · Co-built with ' + collaborators + '. NASA Space Apps Global Nominee, 2026.', 'Shady · Co-built with ' + collaborators + '. Submitted to Samsung Solve for Tomorrow.', 'U.S. Foreign Engagement · Economics working paper on a composite index for estimating strategic and economic return. ' + foreignEngagement.submission + '.']],
+    ['Projects', ['Hullo · Co-built with ' + collaborators + '. NASA Space Apps Global Nominee, 2026.', 'Shady · Co-built with ' + collaborators + '. Submitted to Samsung Solve for Tomorrow.', 'U.S. Foreign Engagement · Research began in ' + foreignEngagement.year + '. Economics working paper on a composite index for estimating strategic and economic return. ' + foreignEngagement.submission + '.']],
     ['Selected honors', ['NSUCRYPTO · International Olympiad Gold Medal. Highest individual school-division score worldwide (22).', 'Canada Lynx Mathematical Competition · International Champions Gold and Grade 11 International Gold.', '2027 AIME Qualifier.', 'Founding Forward George Washington Honor Medal · Youth Essay.', 'The Congressional Award · Silver and Bronze Certificates with STEM Star.']],
     ['Campus life', campus.map(activity => activity.title + ' · ' + activity.note)],
     ['Service', [

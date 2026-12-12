@@ -194,6 +194,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-
 .page-intro { margin-bottom: 2.25rem; }
 .page-intro > p { max-width: 42rem; margin-top: .65rem; color: var(--muted); }
 .year-section { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1.5rem; }
+.year-section + .year-section { margin-top: 2.75rem; }
 .year { align-self: stretch; position: relative; padding-left: 1.15rem; border-left: 1px solid var(--line); font: 600 1.25rem/1.4 var(--display); }
 .year::before { position: absolute; top: .48rem; left: -.3rem; width: .55rem; height: .55rem; border: 1px solid var(--blue); border-radius: 50%; background: var(--paper); content: ""; }
 .project-index .project-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
