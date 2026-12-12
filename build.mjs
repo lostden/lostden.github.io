@@ -526,7 +526,8 @@ function home() {
   const researchLinks = research.map(role => ({ ...role, url: 'projects/#' + role.id }));
   const main = [
     '<main id="content" class="home-content"><header class="hero"><div class="container hero-layout">',
-    '<div class="hero-intro"><h1>Manas Agarwal</h1><p class="subtitle">Aerospace, applied math, and the projects in between.</p>',
+    '<div class="hero-intro"><h1>Manas Agarwal</h1><h2 class="hero-focus">Aerospace</h2>',
+    '<p class="subtitle">Rocketry, research, and applied math.</p>',
     '<p class="hero-honor"><a class="honor-link" href="' + address('honors/#nasa', root) + '">',
     awardTag(root), '<span>NASA Space Apps 2026</span></a></p>',
     '<ul class="hero-awards" aria-label="More honors">' + awardBadges + '</ul><div class="links">',
