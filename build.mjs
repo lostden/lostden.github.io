@@ -11,6 +11,7 @@ const lynx = 'https://cms.math.ca/competitions/clmc/clmc2026/awards/';
 const nasa = 'https://www.spaceappschallenge.org/2026/awards/global-nominees/';
 const hullo = 'https://sayhullo.netlify.app/';
 const shady = 'https://getshady.netlify.app/';
+const shadyCaseStudy = shady + 'case-study/';
 const solveForTomorrow = 'https://www.samsung.com/us/solvefortomorrow/';
 const americanRocketryChallenge = 'https://www.rocketrychallenge.org/';
 const ssrn = 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6930599';
@@ -34,6 +35,26 @@ const hulloProject = {
   collaborators,
   url: 'write-ups/hullo/',
   links: [['Live site', hullo], ['Write-up', 'write-ups/hullo/']],
+};
+
+const shadyProject = {
+  id: 'shady',
+  title: 'Shady',
+  year: 2026,
+  image: 'shady-preview.png',
+  alt: 'Shady’s interactive 3D school model with the path of the sun above campus',
+  summary: 'An interactive 3D heat model for testing where trees and shade structures could cool a school campus.',
+  collaborators,
+  submission: 'Submitted to Samsung Solve for Tomorrow',
+  url: 'write-ups/shady/',
+  links: [['Open Shady', shady], ['Samsung Solve for Tomorrow', solveForTomorrow]],
+};
+
+const shadyWriteup = {
+  ...shadyProject,
+  title: 'Building Shady',
+  note: 'Modeling how much shade trees and a sail could add at Heritage High School.',
+  date: 'Dec 2026',
 };
 
 const foreignEngagement = {
@@ -70,18 +91,7 @@ const rocketryWriteup = {
 
 const projects = [
   hulloProject,
-  {
-    id: 'shady',
-    title: 'Shady',
-    year: 2026,
-    image: 'shady-preview.png',
-    alt: 'Shady’s interactive 3D school model with the path of the sun above campus',
-    summary: 'An interactive 3D heat model for testing where trees and shade structures could cool a school campus.',
-    collaborators,
-    submission: 'Submitted to Samsung Solve for Tomorrow',
-    url: shady,
-    links: [['Open Shady', shady], ['Samsung Solve for Tomorrow', solveForTomorrow]],
-  },
+  shadyProject,
   foreignEngagement,
   rocketryProject,
 ];
@@ -535,6 +545,11 @@ function home() {
     sketchedArrow('aerospace-arrow', 28, 16, 'M26 12Q17 4 3 8M3 8l5-5M3 8l6 3'),
     '<span>(Click Me!)</span></span></button></h2>',
     '<p class="subtitle">Rocketry, research, and applied math.</p>',
+    '<aside class="hero-project" aria-labelledby="featured-hydrazines">',
+    artwork(rocketryProject, root, 'hero-project-image'),
+    '<div><h3 id="featured-hydrazines">' + link(rocketryWriteup.title, rocketryProject.url, root) + '</h3>',
+    '<p>2027 American Rocketry Challenge</p>',
+    link('Practice launch video', rocketryProject.url + '#practice-launch-video', root), '</div></aside>',
     '<p class="hero-honor"><a class="honor-link" href="' + address('honors/#nasa', root) + '">',
     awardTag(root), '<span>NASA Space Apps 2026</span></a></p>',
     '<ul class="hero-awards" aria-label="More honors">' + awardBadges + '</ul><div class="links">',
@@ -546,12 +561,12 @@ function home() {
     '<div class="hero-bio"><p>I compete in math and cryptography, do research in R, and serve as a Civil Air Patrol cadet.</p>',
     '<p class="hero-education"><strong>Collin College</strong> · ' + escape(collinEducation) + '</p></div></div></header>',
     '<section class="section projects"><div class="container"><div class="section-head"><h2>Projects</h2>',
-    more('See more', 'projects/', root, 'more-head'), '</div>', grid(projects, root, 'project'),
+    more('See more', 'projects/', root, 'more-head'), '</div>', grid(projects.filter(project => project !== rocketryProject), root, 'project'),
     more('See more projects', 'projects/', root, 'more-foot'), '</div></section>',
     '<section class="section home-research"><div class="container"><div class="section-head"><h2>Research internships</h2>',
     more('See more', researchRoute, root), '</div>', entries(researchLinks, root, 'research-summary'), '</div></section>',
     '<div class="container split"><section class="home-writing"><div class="section-head"><h2>' + link('Write-ups', 'write-ups/', root) + '</h2>',
-    '</div>', writeups(writing.slice(0, 3), root), '</section>',
+    '</div>', writeups([shadyWriteup, ...writing.slice(0, 3)], root), '</section>',
     '<section class="home-certs"><div class="section-head"><h2>Certificates</h2>', more('See more', 'honors/#certificates', root, 'more-head'),
     '</div>', entries(credentials, root), more('See more certificates', 'honors/#certificates', root, 'more-foot'), '</section></div>',
     '<section class="section service"><div class="container"><div class="section-head"><div class="section-lead"><h2>Civil Air Patrol</h2>',
@@ -667,6 +682,29 @@ const articles = [
     ['The working paper', 'The version on SSRN documents the index and the first analysis.'],
   ], links: [['Read the working paper on SSRN', ssrn]] },
   {
+    item: shadyWriteup,
+    sections: [
+      ['Why we built it', 'I built Shady with ' + collaborators + ' and submitted it to Samsung Solve for Tomorrow. We wanted schools to be able to see where shade would help most before deciding where to plant trees or install a canopy.'],
+      ['How the model works', 'Shady combines campus maps, weather data, and the position of the sun to estimate shade and ground surface temperatures throughout the day. In the 3D view, users can place trees and shade structures, change the time of day, and see how the shadows move.'],
+      ['What we found at Heritage', 'We modeled adding 30 trees and a shade sail over the tennis courts at Heritage High School. The plan adds an estimated 2,500 square feet of shade at installation and 27,700 square feet by year 20. In the proposed sail’s shadow, the ground could be up to 27°F cooler on installation day. We have yet to check those temperature estimates with measurements at Heritage.'],
+    ],
+    galleryTitle: 'The tennis courts at 2:30 p.m. on August 24, 2026',
+    compareGallery: true,
+    gallery: [
+      {
+        image: 'shady-courts-existing.jpg',
+        alt: 'Overhead view of Heritage’s tennis courts with a dotted line leading to shade from trees along the edge',
+        caption: 'Existing shade. The dotted route covers about 90 feet to the nearest shade in the model.',
+      },
+      {
+        image: 'shady-courts-sail.jpg',
+        alt: 'Closer view of the Heritage tennis courts with a proposed shade sail casting a shadow across the playing surface',
+        caption: 'Proposed sail. The canopy casts a new shadow across the courts at the same modeled time.',
+      },
+    ],
+    links: [['Open Shady', shady], ['Heritage case study', shadyCaseStudy], ['Model sources', shady + 'sources/']],
+  },
+  {
     item: rocketryWriteup,
     sections: [
       ['The team', 'I’m working with Heritage Hydrazines, a student rocketry team at Heritage High School. In the American Rocketry Challenge, teams design and fly model rockets that carry an egg payload and must meet flight targets while bringing the payload back intact.'],
@@ -695,13 +733,14 @@ const articles = [
 ];
 
 function articlePage(article, root) {
-  const { item, sections, video, galleryTitle, gallery, links } = article;
+  const { item, sections, video, galleryTitle, gallery, compareGallery, links } = article;
   const visual = item.image || item.paperTitle ? artwork(item, root, 'article-image') : '';
-  const videoMarkup = video ? '<section class="article-video"><h2>' + escape(video.title)
+  const videoMarkup = video ? '<section class="article-video" id="practice-launch-video"><h2>' + escape(video.title)
     + '</h2><iframe src="' + address(video.embedUrl, root) + '" title="' + escape(video.title)
     + '" width="504" height="399" loading="lazy" allowfullscreen></iframe><p>'
     + link('Watch on LinkedIn', video.postUrl, root) + '</p></section>' : '';
-  const galleryMarkup = gallery ? '<section><h2>' + escape(galleryTitle) + '</h2><div class="article-gallery">' + gallery.map(view =>
+  const galleryMarkup = gallery ? '<section><h2>' + escape(galleryTitle) + '</h2><div class="article-gallery'
+    + (compareGallery ? ' article-gallery-comparison' : '') + '">' + gallery.map(view =>
     '<figure><a href="' + address('assets/' + view.image, root) + '" aria-label="' + escape('View full-size ' + view.alt)
     + '">' + image(view, root) + '</a><figcaption>' + escape(view.caption) + '</figcaption></figure>').join('') + '</div></section>' : '';
   const content = link('All write-ups', 'write-ups/', root, 'text-link back') + pageIntro(item.title, item.note)
@@ -734,7 +773,7 @@ function resume(root) {
 const pages = {
   '': home(),
   'projects': projectPage('../'),
-  'write-ups': page('Write-ups', 'write-ups/', '../', pageIntro('Write-ups') + writeups(writing, '../', true)),
+  'write-ups': page('Write-ups', 'write-ups/', '../', pageIntro('Write-ups') + writeups([shadyWriteup, ...writing], '../', true)),
   'campus-life': campusPage('../'),
   'civil-air-patrol': capPage('../'),
   'service': servicePage('../'),

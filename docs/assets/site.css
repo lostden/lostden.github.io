@@ -66,6 +66,23 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-
 .hero-intro h1 { margin-bottom: 1rem; }
 .hero-focus { margin-bottom: .35rem; color: var(--blue); font-size: clamp(1.35rem, 3vw, 1.75rem); line-height: 1.1; }
 .subtitle { max-width: 34rem; margin-bottom: 1.75rem; color: var(--muted); text-wrap: balance; }
+.hero-project {
+  display: grid;
+  grid-template-columns: clamp(5rem, 20vw, 8.5rem) minmax(0, 1fr);
+  align-items: center;
+  gap: .75rem;
+  max-width: 27rem;
+  margin: -.55rem 0 1.35rem;
+  padding: .65rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--raised);
+  font-size: var(--small);
+  line-height: 1.45;
+}
+.hero-project-image { width: 100%; aspect-ratio: 8 / 3; object-fit: contain; border-radius: var(--radius); background: #f4f6f8; }
+.hero-project h3 { font-size: 1.15rem; }
+.hero-project p { color: var(--muted); }
 .hero-facts { grid-area: facts; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .35rem .8rem; }
 .place, .links { display: flex; align-items: center; }
 .place { gap: .4rem; }
@@ -406,6 +423,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-
 .article-gallery img { display: block; width: 100%; height: auto; border: 1px solid var(--edge); border-radius: var(--radius); }
 .article-gallery figcaption { margin-top: .35rem; color: var(--muted); font-size: var(--small); }
 .article-video iframe { display: block; width: min(100%, 504px); height: auto; aspect-ratio: 504 / 399; margin-top: .85rem; border: 1px solid var(--edge); border-radius: var(--radius); }
+.article-video { scroll-margin-top: 1rem; }
 .article-video > p { margin-top: .35rem; font-size: var(--small); }
 .article h2 { margin: 1.6rem 0 .5rem; }
 .article .back { display: inline-block; margin-bottom: 1.2rem; }
@@ -415,6 +433,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-
 .resume-items { list-style: disc; padding-left: 1.15rem; }
 .resume-items li { margin-bottom: .3rem; }
 .print-button { cursor: pointer; margin-top: 1rem; }
+
+@media (min-width: 601px) {
+  .article-gallery-comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 @media (max-width: 960px) {
   .service-cards, .project-index .project-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
