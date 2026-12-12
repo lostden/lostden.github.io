@@ -150,30 +150,28 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-
   overflow: hidden;
   border: 0;
   isolation: isolate;
-  color: #f5f8ff;
-  background: radial-gradient(ellipse at 14% 94%, #89655169, transparent 43%),
-    radial-gradient(ellipse at 50% 118%, #59769c, #182f4c 30%, transparent 65%),
-    linear-gradient(165deg, #080d1c 14%, #101a31 72%, #18283a);
+  color: #172b48;
+  background: transparent;
 }
-.artemis-launch::backdrop { background: #080d1c; }
+.artemis-launch::backdrop { background: transparent; }
 .launch-sky {
   position: absolute;
   inset: 0;
   pointer-events: none;
   opacity: .55;
-  background-image: radial-gradient(circle at 12% 22%, #a7bde9 0 1px, transparent 1.5px),
-    radial-gradient(circle at 66% 28%, #b8d2ff 0 1px, transparent 1.5px),
-    radial-gradient(circle at 53% 67%, #dce9ff 0 1px, transparent 1.5px);
+  background-image: radial-gradient(circle at 12% 22%, #5b7bad 0 1px, transparent 1.5px),
+    radial-gradient(circle at 66% 28%, #7597c3 0 1px, transparent 1.5px),
+    radial-gradient(circle at 53% 67%, #f5f9ff 0 1px, transparent 1.5px);
   background-size: 219px 233px, 315px 187px, 355px 296px;
 }
 .launch-title, .launch-close, .launch-credit { position: absolute; z-index: 1; }
-.launch-title { top: clamp(1.25rem, 5vw, 3.25rem); left: clamp(1.25rem, 5vw, 3.25rem); font-size: clamp(2.35rem, 7vw, 5.25rem); }
+.launch-title { top: clamp(1.25rem, 5vw, 3.25rem); left: clamp(1.25rem, 5vw, 3.25rem); font-size: clamp(2.35rem, 7vw, 5.25rem); text-shadow: 0 1px 8px #f2f8ff, 0 1px 2px #f2f8ff; }
 .launch-close {
   top: clamp(1.25rem, 5vw, 3.25rem);
   right: clamp(1.25rem, 5vw, 3.25rem);
   min-height: 44px;
   padding: .45rem .9rem;
-  color: inherit;
+  color: #f5f8ff;
   font: 600 var(--small)/1.4 var(--display);
   background: #101a31;
   border: 1px solid #9aafce;
@@ -181,10 +179,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-
   cursor: pointer;
 }
 .launch-close:hover { background: #253851; }
-.launch-close:focus-visible, .launch-credit a:focus-visible { outline-color: #a8c7ff; }
-.launch-credit { right: 1.25rem; bottom: 1rem; color: #e2ebfc; font-size: var(--small); }
+.launch-close:focus-visible { outline-color: #a8c7ff; }
+.launch-credit { right: 1.25rem; bottom: 1rem; padding: .1rem .4rem; background: #f2f8ffe0; border-radius: var(--radius); font-size: var(--small); }
 .launch-credit a { text-decoration-color: currentColor; }
-.launch-credit a:hover { color: #a8c7ff; }
+.launch-credit a:hover { color: var(--blue); }
 
 .launch-rocket {
   position: absolute;
@@ -199,7 +197,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-
   z-index: 1;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 0 .45rem #c7def85c);
+  filter: drop-shadow(0 0 .35rem #26395260);
 }
 .launch-rocket::before, .launch-rocket::after { position: absolute; content: ""; top: 97%; }
 .launch-rocket::before {
