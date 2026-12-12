@@ -64,7 +64,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-
 .hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) var(--aside); grid-template-areas: "intro facts" "intro photo" "intro bio"; grid-template-rows: auto auto 1fr; column-gap: 3rem; row-gap: .6rem; align-items: start; }
 .hero-intro { grid-area: intro; min-width: 0; }
 .hero-intro h1 { margin-bottom: 1rem; }
-.hero-focus { margin-bottom: .35rem; color: var(--blue); font-size: clamp(1.65rem, 4vw, 2.25rem); line-height: 1.1; }
+.hero-focus { margin-bottom: .35rem; color: var(--blue); font-size: clamp(1.35rem, 3vw, 1.75rem); line-height: 1.1; }
 .subtitle { max-width: 34rem; margin-bottom: 1.75rem; color: var(--muted); text-wrap: balance; }
 .hero-facts { grid-area: facts; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .35rem .8rem; }
 .place, .links { display: flex; align-items: center; }
