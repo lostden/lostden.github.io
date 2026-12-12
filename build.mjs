@@ -524,7 +524,7 @@ function awardBadge(award, href, root) {
 
 function home() {
   const root = './';
-  const awardBadges = honors.filter(award => award.highlight || award.id === 'congressional-award')
+  const awardBadges = honors.filter(award => award.highlight && award.id !== 'george-washington-honor-medal')
     .map(award => '<li>' + awardBadge(award, 'honors/#' + award.id, root) + '</li>').join('');
   const capCards = civilAirPatrol.map(activity => ({ ...activity, url: capRoute + '#' + activity.id }));
   const researchLinks = research.map(role => ({ ...role, url: 'projects/#' + role.id }));
