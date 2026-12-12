@@ -530,7 +530,7 @@ function home() {
   const researchLinks = research.map(role => ({ ...role, url: 'projects/#' + role.id }));
   const main = [
     '<main id="content" class="home-content"><header class="hero"><div class="container hero-layout">',
-    '<div class="hero-intro"><h1>Manas Agarwal</h1><h2 class="hero-focus">Aerospace</h2>',
+    '<div class="hero-intro"><h1>Manas Agarwal</h1><h2 class="hero-focus"><button type="button" id="artemis-launch-trigger" aria-label="Aerospace, play the Artemis II launch" aria-haspopup="dialog" aria-controls="artemis-launch">Aerospace</button></h2>',
     '<p class="subtitle">Rocketry, research, and applied math.</p>',
     '<p class="hero-honor"><a class="honor-link" href="' + address('honors/#nasa', root) + '">',
     awardTag(root), '<span>NASA Space Apps 2026</span></a></p>',
@@ -554,6 +554,13 @@ function home() {
     '<section class="section service"><div class="container"><div class="section-head"><div class="section-lead"><h2>Civil Air Patrol</h2>',
     '<p class="section-note">Cadet leadership and civic engagement</p></div>', more('See more', capRoute, root, 'more-head'), '</div>',
     grid(capCards, root, 'service'), more('See more Civil Air Patrol', capRoute, root, 'more-foot'), '</div></section></main>',
+    '<dialog class="artemis-launch" id="artemis-launch" aria-labelledby="artemis-launch-title">',
+    '<h2 class="launch-title" id="artemis-launch-title">Artemis II</h2>',
+    '<form method="dialog"><button class="launch-close" autofocus>Close</button></form>',
+    '<div class="launch-sky" aria-hidden="true"></div><div class="launch-rocket">',
+    '<img alt="Space Launch System rocket carrying Orion" width="193" height="1050" src="' + root + 'assets/artemis-sls.png"></div>',
+    '<p class="launch-credit">Rocket art by ' + link('NASA', 'https://commons.wikimedia.org/wiki/File:Block1_Foam_SRB_paint_0degs_copy_2_(905749525095).png', root) + '</p>',
+    '</dialog><script type="module" src="' + root + 'assets/artemis-launch.js"></script>',
   ].join('');
   return document('', '', root, main);
 }
