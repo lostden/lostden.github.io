@@ -530,7 +530,10 @@ function home() {
   const researchLinks = research.map(role => ({ ...role, url: 'projects/#' + role.id }));
   const main = [
     '<main id="content" class="home-content"><header class="hero"><div class="container hero-layout">',
-    '<div class="hero-intro"><h1>Manas Agarwal</h1><h2 class="hero-focus"><button type="button" id="artemis-launch-trigger" aria-label="Aerospace, play the Artemis II launch" aria-haspopup="dialog" aria-controls="artemis-launch">Aerospace</button></h2>',
+    '<div class="hero-intro"><h1>Manas Agarwal</h1><h2 class="hero-focus"><button type="button" id="artemis-launch-trigger" aria-label="Aerospace, play the Artemis II launch" aria-haspopup="dialog" aria-controls="artemis-launch">',
+    '<span class="aerospace-label">Aerospace</span><span class="launch-hint" aria-hidden="true">',
+    sketchedArrow('aerospace-arrow', 28, 16, 'M26 12Q17 4 3 8M3 8l5-5M3 8l6 3'),
+    '<span>(Click Me!)</span></span></button></h2>',
     '<p class="subtitle">Rocketry, research, and applied math.</p>',
     '<p class="hero-honor"><a class="honor-link" href="' + address('honors/#nasa', root) + '">',
     awardTag(root), '<span>NASA Space Apps 2026</span></a></p>',
